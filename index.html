@@ -1374,7 +1374,11 @@
       color: var(--text-primary);
     }
 
-    /* Quiz Tab (Trắc nghiệm) */
+    /* Quiz Tab (Trắc nghiệm) — extra bottom breathing room so feedback & next btn are never obscured */
+    #view-quiz {
+      padding-bottom: 100px;
+    }
+
     .quiz-card {
       max-width: 620px;
       margin: 0 auto;
@@ -1546,13 +1550,12 @@
     .quiz-feedback {
       margin-top: 14px;
       border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 13px 14px;
+      font-size: 0.89rem;
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 11px;
     }
 
     .quiz-feedback.show {
@@ -1572,16 +1575,31 @@
     }
 
     .quiz-next-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       font-family: var(--font-vi);
-      font-size: 0.84rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #ffffff;
       background: var(--accent);
       border: none;
-      border-radius: 10px;
-      padding: 9px 16px;
+      border-radius: 12px;
+      padding: 12px 16px;
       cursor: pointer;
-      margin-left: auto;
+      margin-left: 0;
+      box-shadow: 0 5px 14px -4px rgba(185, 28, 28, 0.35);
+      transition: filter 0.16s ease, transform 0.12s ease;
+    }
+
+    .quiz-next-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .quiz-next-btn:active {
+      transform: scale(0.985);
     }
 
     .quiz-result {
@@ -3152,45 +3170,183 @@
       } catch (e) {}
     }
 
-    // === WEB AUDIO API "TING" (Quiz Correct & SRS Đã thuộc) ===
-    function playCorrectTing() {
+    // === iOS-READY CELEBRATION SOUND ENGINE (PCM WAV HTML5 <audio> + Web Audio API Fallback) ===
+    const SOUND_MELODIES = {
+      // ~0.45s tươi vui kiểu chuông Đô-Mi-Sol-Đô cao (Duolingo-style)
+      correct: {
+        duration: 0.46,
+        notes: [
+          { freq: 523.25, start: 0.0, dur: 0.15, amp: 0.42, decay: 9.5 },   // C5
+          { freq: 659.25, start: 0.06, dur: 0.16, amp: 0.45, decay: 9.0 },  // E5
+          { freq: 783.99, start: 0.12, dur: 0.18, amp: 0.48, decay: 8.5 },  // G5
+          { freq: 1046.5, start: 0.185, dur: 0.27, amp: 0.56, decay: 6.5 }  // C6
+        ]
+      },
+      // ~0.82s hào hứng khi hoàn thành lượt Trắc nghiệm hoặc đạt 100% mục tiêu ngày (20/20)
+      celebration: {
+        duration: 0.84,
+        notes: [
+          { freq: 523.25, start: 0.0, dur: 0.16, amp: 0.38, decay: 8.5 },   // C5
+          { freq: 659.25, start: 0.085, dur: 0.16, amp: 0.4, decay: 8.2 },  // E5
+          { freq: 783.99, start: 0.17, dur: 0.18, amp: 0.44, decay: 7.8 },  // G5
+          { freq: 1046.5, start: 0.26, dur: 0.24, amp: 0.48, decay: 6.5 },  // C6
+          { freq: 1046.5, start: 0.37, dur: 0.46, amp: 0.36, decay: 4.5 },  // C6 chord
+          { freq: 1318.51, start: 0.38, dur: 0.45, amp: 0.38, decay: 4.5 }, // E6 chord
+          { freq: 1567.98, start: 0.4, dur: 0.43, amp: 0.34, decay: 4.8 }   // G6 shimmer
+        ]
+      }
+    };
+
+    const soundAudioPool = { correct: null, celebration: null };
+
+    function buildPcmWavBlobUrl(melody) {
+      if (typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+        return null;
+      }
+      const sampleRate = 22050;
+      const numSamples = Math.floor(sampleRate * melody.duration);
+      const floatBuf = new Float32Array(numSamples);
+
+      melody.notes.forEach((n) => {
+        const startIdx = Math.floor(n.start * sampleRate);
+        const endIdx = Math.min(numSamples, Math.floor((n.start + n.dur) * sampleRate));
+        const len = endIdx - startIdx;
+        if (len <= 0) return;
+
+        for (let i = 0; i < len; i++) {
+          const t = i / sampleRate;
+          const remain = (len - i) / sampleRate;
+          const attack = t < 0.006 ? t / 0.006 : 1;
+          const release = remain < 0.022 ? remain / 0.022 : 1;
+          const env = attack * release * Math.exp(-t * n.decay);
+
+          const fundamental = Math.sin(2 * Math.PI * n.freq * t);
+          const harmonic2 = 0.22 * Math.sin(4 * Math.PI * n.freq * t) * Math.exp(-t * 4.5);
+          const harmonic3 = 0.06 * Math.sin(6 * Math.PI * n.freq * t) * Math.exp(-t * 9.0);
+          floatBuf[startIdx + i] += (fundamental + harmonic2 + harmonic3) * env * n.amp;
+        }
+      });
+
+      let peak = 0;
+      for (let i = 0; i < numSamples; i++) {
+        const a = Math.abs(floatBuf[i]);
+        if (a > peak) peak = a;
+      }
+      const norm = peak > 0.85 ? 0.85 / peak : 1;
+
+      const dataBytes = numSamples * 2;
+      const buffer = new ArrayBuffer(44 + dataBytes);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataBytes, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);           // PCM chunk size
+      view.setUint16(20, 1, true);            // PCM format
+      view.setUint16(22, 1, true);            // Mono
+      view.setUint32(24, sampleRate, true);   // Sample rate
+      view.setUint32(28, sampleRate * 2, true); // Byte rate
+      view.setUint16(32, 2, true);            // Block align
+      view.setUint16(34, 16, true);           // 16-bit
+      writeStr(36, "data");
+      view.setUint32(40, dataBytes, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        const s = Math.max(-1, Math.min(1, floatBuf[i] * norm));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+
+      return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+    }
+
+    function initSoundEffects() {
+      if (typeof Audio === "undefined") return;
+      ["correct", "celebration"].forEach((key) => {
+        if (soundAudioPool[key]) return;
+        try {
+          const url = buildPcmWavBlobUrl(SOUND_MELODIES[key]);
+          if (!url) return;
+          const audio = new Audio(url);
+          audio.preload = "auto";
+          audio.playsInline = true;
+          audio.volume = 0.88;
+          soundAudioPool[key] = audio;
+        } catch (e) {}
+      });
+    }
+
+    function playWebAudioChime(type) {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") audioCtx.resume();
 
-        const now = audioCtx.currentTime;
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const masterGain = audioCtx.createGain();
-        const overtoneGain = audioCtx.createGain();
+        const melody = SOUND_MELODIES[type] || SOUND_MELODIES.correct;
+        const baseNow = audioCtx.currentTime;
 
-        osc1.type = "sine";
-        osc2.type = "triangle";
+        melody.notes.forEach((n) => {
+          const t0 = baseNow + n.start;
+          const t1 = t0 + n.dur;
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const harmGain = audioCtx.createGain();
 
-        osc1.frequency.setValueAtTime(1046.5, now);
-        osc1.frequency.exponentialRampToValueAtTime(1567.98, now + 0.06);
+          osc1.type = "sine";
+          osc2.type = "triangle";
+          osc1.frequency.setValueAtTime(n.freq, t0);
+          osc2.frequency.setValueAtTime(n.freq * 2, t0);
 
-        osc2.frequency.setValueAtTime(2093.0, now);
-        osc2.frequency.exponentialRampToValueAtTime(3135.96, now + 0.06);
+          gain.gain.setValueAtTime(0.001, t0);
+          gain.gain.exponentialRampToValueAtTime(n.amp * 0.42, t0 + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t1);
 
-        masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.exponentialRampToValueAtTime(0.2, now + 0.015);
-        masterGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.4);
+          harmGain.gain.setValueAtTime(0.2, t0);
 
-        overtoneGain.gain.setValueAtTime(0.22, now);
+          osc1.connect(gain);
+          osc2.connect(harmGain);
+          harmGain.connect(gain);
+          gain.connect(audioCtx.destination);
 
-        osc1.connect(masterGain);
-        osc2.connect(overtoneGain);
-        overtoneGain.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
-
-        osc1.start(now);
-        osc2.start(now);
-        osc1.stop(now + 0.42);
-        osc2.stop(now + 0.42);
+          osc1.start(t0);
+          osc2.start(t0);
+          osc1.stop(t1 + 0.02);
+          osc2.stop(t1 + 0.02);
+        });
       } catch (e) {}
+    }
+
+    function playSoundEffect(type) {
+      initSoundEffects();
+      const audio = soundAudioPool[type];
+      if (audio) {
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => playWebAudioChime(type));
+          }
+          return;
+        } catch (e) {}
+      }
+      playWebAudioChime(type);
+    }
+
+    function playCorrectTing() {
+      playSoundEffect("correct");
+    }
+
+    function playCelebrationSound() {
+      playSoundEffect("celebration");
     }
 
     // === SPEECH SYNTHESIS (zh-CN: 1.0x Normal / 0.7x Slow) ===
@@ -3350,9 +3506,11 @@
         state.dailyStats.date = today;
         state.dailyStats.learnedTodayIds = [];
       }
+      const prevCount = state.dailyStats.learnedTodayIds.length;
       if (!state.dailyStats.learnedTodayIds.includes(wordId)) {
         state.dailyStats.learnedTodayIds.push(wordId);
       }
+      const newCount = state.dailyStats.learnedTodayIds.length;
       if (state.dailyStats.lastActiveDate !== today) {
         state.dailyStats.streak =
           state.dailyStats.lastActiveDate === yesterday
@@ -3362,6 +3520,7 @@
       }
       saveDailyStats();
       updateHeaderMetrics();
+      return prevCount < DAILY_GOAL && newCount >= DAILY_GOAL;
     }
 
     function updateHeaderMetrics() {
@@ -4489,18 +4648,25 @@
         showToast(`Đã thêm vào Sổ tay — nhắc lại sau ${offset} thẻ`);
         if (!navigateCard(1)) renderFlashcard();
       } else if (mode === "mastered") {
-        // Đánh dấu đã thuộc + mục tiêu ngày + Streak + Web Audio "ting" + tự sang thẻ kế
+        // Đánh dấu đã thuộc + mục tiêu ngày + Streak + âm báo chúc mừng iOS + tự sang thẻ kế
         learnedSet.add(item.id);
         saveLearnedState();
         if (state.notebook[item.id]) {
           delete state.notebook[item.id];
           saveNotebookState();
         }
-        recordDailyProgress(item.id);
-        playCorrectTing();
+        const hitDailyGoal = recordDailyProgress(item.id);
+        if (hitDailyGoal) {
+          playCelebrationSound();
+          showToast(`🎉 Xuất sắc! Bạn đã đạt 100% mục tiêu ${DAILY_GOAL}/${DAILY_GOAL} từ hôm nay!`);
+        } else {
+          playCorrectTing();
+        }
 
         if (!navigateCard(1)) {
-          showToast("Chúc mừng! Bạn đã hoàn thành hết thẻ trong phiên này!");
+          if (!hitDailyGoal) {
+            showToast("Chúc mừng! Bạn đã hoàn thành hết thẻ trong phiên này!");
+          }
           renderFlashcard();
         }
       }
@@ -4672,7 +4838,11 @@
             learnedSet.delete(item.id);
           } else {
             learnedSet.add(item.id);
-            recordDailyProgress(item.id);
+            const hitDailyGoal = recordDailyProgress(item.id);
+            if (hitDailyGoal) {
+              playCelebrationSound();
+              showToast(`🎉 Xuất sắc! Đã hoàn thành mục tiêu ${DAILY_GOAL}/${DAILY_GOAL} từ hôm nay!`);
+            }
           }
           saveLearnedState();
           const nowLearned = learnedSet.has(item.id);
@@ -4887,6 +5057,10 @@
         if (nextBtn) {
           nextBtn.addEventListener("click", () => {
             stopSpeaking();
+            const isFinishingQuiz = quizState.currentIndex + 1 >= total;
+            if (isFinishingQuiz) {
+              playCelebrationSound();
+            }
             quizState.currentIndex += 1;
             quizState.answered = false;
             quizState.selectedMeaning = null;
@@ -5090,6 +5264,7 @@
 
     // === BOOT ===
     function initApp() {
+      initSoundEffects();
       loadPersistedState();
       syncAuthInputs();
       updateAccountUI();
