@@ -2374,10 +2374,88 @@
       display: none !important;
     }
 
+    /* Zalo Support Floating Pill (Strictly Bottom-Left) & VIP CTA Button */
+    .zalo-float-btn {
+      position: fixed;
+      left: 14px;
+      bottom: 16px;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-vi);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #0068FF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-pill);
+      padding: 8px 13px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 104, 255, 0.36);
+      transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .zalo-float-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(0, 104, 255, 0.44);
+    }
+
+    .zalo-float-btn:active {
+      transform: scale(0.96);
+    }
+
+    .zalo-float-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .zalo-float-btn {
+      box-shadow: 0 6px 20px rgba(0, 104, 255, 0.48);
+    }
+
+    .zalo-cta-btn {
+      margin-top: 12px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-vi);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #0068FF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 14px;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1.35;
+      box-shadow: 0 6px 16px -4px rgba(0, 104, 255, 0.42);
+      transition: filter 0.16s ease, transform 0.12s ease;
+    }
+
+    .zalo-cta-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .zalo-cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .zalo-cta-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 66px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: #1E1B18;
@@ -2656,6 +2734,12 @@
               <button type="button" class="copy-btn" data-copy="HSK199" data-copy-label="Nội dung HSK199">Copy nội dung HSK199</button>
               <button type="button" class="copy-btn" data-copy="MB BANK" data-copy-label="Ngân hàng MB BANK">Copy MB BANK</button>
             </div>
+            <a class="zalo-cta-btn" href="https://zalo.me/0971100361" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Nhắn Zalo hỗ trợ / Gửi ảnh CK nhận Key: 0971.100.361</span>
+            </a>
           </div>
 
           <form class="auth-form" id="paywall-form" novalidate>
@@ -2872,6 +2956,12 @@
                 <button type="button" class="copy-btn" data-copy="HSK199" data-copy-label="Nội dung HSK199">Copy nội dung HSK199</button>
                 <button type="button" class="copy-btn" data-copy="MB BANK" data-copy-label="Ngân hàng MB BANK">Copy MB BANK</button>
               </div>
+              <a class="zalo-cta-btn" href="https://zalo.me/0971100361" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Nhắn Zalo hỗ trợ / Gửi ảnh CK nhận Key: 0971.100.361</span>
+              </a>
             </div>
 
             <form class="auth-form" id="acc-auth-form" novalidate>
@@ -2916,6 +3006,21 @@
       <div class="lesson-chips" id="sheet-lesson-chips"></div>
     </div>
   </div>
+
+  <!-- Floating Zalo Support Pill (Bottom-Left) -->
+  <a
+    class="zalo-float-btn"
+    id="zalo-float-btn"
+    href="https://zalo.me/0971100361"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hỗ trợ Zalo 0971.100.361"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+    <span>Hỗ trợ Zalo</span>
+  </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3182,6 +3287,14 @@
           { freq: 1046.5, start: 0.185, dur: 0.27, amp: 0.56, decay: 6.5 }  // C6
         ]
       },
+      // ~0.32s trầm ấm hạ xuống nhẹ nhàng (Mi trầm -> Đô trầm) khi chọn SAI
+      wrong: {
+        duration: 0.33,
+        notes: [
+          { freq: 329.63, start: 0.0, dur: 0.14, amp: 0.44, decay: 9.5 },  // E4 (Mi trầm)
+          { freq: 261.63, start: 0.11, dur: 0.21, amp: 0.48, decay: 7.2 } // C4 (Đô trầm)
+        ]
+      },
       // ~0.82s hào hứng khi hoàn thành lượt Trắc nghiệm hoặc đạt 100% mục tiêu ngày (20/20)
       celebration: {
         duration: 0.84,
@@ -3197,7 +3310,7 @@
       }
     };
 
-    const soundAudioPool = { correct: null, celebration: null };
+    const soundAudioPool = { correct: null, wrong: null, celebration: null };
 
     function buildPcmWavBlobUrl(melody) {
       if (typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
@@ -3268,7 +3381,7 @@
 
     function initSoundEffects() {
       if (typeof Audio === "undefined") return;
-      ["correct", "celebration"].forEach((key) => {
+      ["correct", "wrong", "celebration"].forEach((key) => {
         if (soundAudioPool[key]) return;
         try {
           const url = buildPcmWavBlobUrl(SOUND_MELODIES[key]);
@@ -3343,6 +3456,10 @@
 
     function playCorrectTing() {
       playSoundEffect("correct");
+    }
+
+    function playWrongSound() {
+      playSoundEffect("wrong");
     }
 
     function playCelebrationSound() {
@@ -5046,7 +5163,9 @@
             quizState.selectedMeaning = chosen;
             if (isCorrect) {
               quizState.score += 1;
-              playCorrectTing(); // Chỉ phát "ting" khi ĐÚNG; chọn SAI im lặng!
+              playCorrectTing();
+            } else {
+              playWrongSound();
             }
             quizState.history.push({ item, chosen, isCorrect });
             renderQuiz();
