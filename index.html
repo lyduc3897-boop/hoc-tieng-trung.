@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Ôn luyện từ vựng HSK — Thư Pháp Tân Trung Hoa</title>
+  <title>Cày HSK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -180,7 +180,7 @@
     .header-inner {
       max-width: 780px;
       margin: 0 auto;
-      padding: 10px 14px;
+      padding: 8px 14px 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -299,13 +299,13 @@
       transform: scale(1.04);
     }
 
-    /* Main Container — generous bottom padding >= 100px for Bottom Nav Bar */
+    /* Main Container — 84px bottom breathing room */
     .container {
       position: relative;
       z-index: 1;
       max-width: 780px;
       margin: 0 auto;
-      padding: 14px 14px calc(116px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px 84px;
     }
 
     .view-panel[hidden] {
@@ -1683,7 +1683,13 @@
     .vip-hero-banner h2 {
       font-size: 1.25rem;
       color: #FBBF24;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .vip-hero-sub {
+      font-size: 0.8rem;
+      color: #E7E5E4;
+      margin-bottom: 8px;
     }
 
     .vip-price-line {
@@ -2117,24 +2123,20 @@
       color: #ffffff;
     }
 
-    /* Fixed Bottom Navigation Bar (5 Tabs) */
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
+    /* Sticky Top Navigation Bar (5 Tabs in 1 compact row) */
+    .top-nav {
+      border-top: 1px solid rgba(212, 184, 134, 0.34);
       background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--header-border);
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -6px 24px rgba(28, 25, 23, 0.08);
     }
 
-    .bottom-nav-inner {
-      max-width: 640px;
+    html[data-theme="dark"] .top-nav {
+      border-top-color: rgba(197, 159, 89, 0.2);
+    }
+
+    .top-nav-inner {
+      max-width: 780px;
       margin: 0 auto;
+      padding: 4px 6px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 2px;
@@ -2146,41 +2148,56 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
+      height: 44px;
       font-family: var(--font-vi);
       font-size: 0.68rem;
       font-weight: 600;
       color: var(--text-muted);
       background: transparent;
       border: none;
-      border-radius: 12px;
-      padding: 6px 2px;
+      border-radius: 10px;
+      padding: 4px 2px;
       cursor: pointer;
       transition: color 0.16s ease, background 0.16s ease;
       white-space: nowrap;
+      overflow: hidden;
     }
 
     .bnav-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke-width: 1.9;
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.95;
+      flex-shrink: 0;
     }
 
     .bnav-btn.is-active {
       color: var(--accent);
+      background: var(--accent-soft);
       font-weight: 700;
+    }
+
+    .bnav-btn.is-active::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 24%;
+      right: 24%;
+      height: 2.5px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
     }
 
     .bnav-badge {
       position: absolute;
       top: 2px;
-      right: calc(50% - 20px);
-      min-width: 16px;
-      height: 16px;
+      right: calc(50% - 19px);
+      min-width: 15px;
+      height: 15px;
       border-radius: var(--radius-pill);
       background: var(--accent);
       color: #ffffff;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -2195,7 +2212,7 @@
     /* Toast */
     .toast {
       position: fixed;
-      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: #1E1B18;
@@ -2221,7 +2238,7 @@
 
     @media (max-width: 480px) {
       .header-inner {
-        padding: 9px 10px;
+        padding: 7px 10px 6px;
         gap: 6px;
       }
 
@@ -2234,13 +2251,27 @@
         display: none;
       }
 
+      .top-nav-inner {
+        padding: 3px 4px;
+      }
+
+      .bnav-btn {
+        height: 42px;
+        font-size: 0.64rem;
+      }
+
+      .bnav-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+
       .flashcard {
-        min-height: 432px;
-        height: 432px;
+        min-height: 416px;
+        height: 416px;
       }
 
       .card-face {
-        padding: 15px 14px 14px;
+        padding: 14px 14px 12px;
       }
 
       .quiz-options {
@@ -2264,7 +2295,7 @@
     <circle cx="52" cy="126" r="24" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
   </svg>
 
-  <!-- Minimalist Single-Line Header -->
+  <!-- Sticky Top Header: Status Bar + 5-Tab Navigation Bar -->
   <header class="top-header">
     <div class="header-inner">
       <button type="button" class="level-trigger-btn" id="open-level-sheet-btn" aria-haspopup="dialog">
@@ -2292,6 +2323,56 @@
         </button>
       </div>
     </div>
+
+    <nav class="top-nav" aria-label="Điều hướng chính">
+      <div class="top-nav-inner">
+        <button type="button" class="bnav-btn is-active" data-nav="flashcard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M8 9h8"></path>
+            <path d="M8 13h5"></path>
+          </svg>
+          <span>Thẻ học</span>
+        </button>
+
+        <button type="button" class="bnav-btn" data-nav="list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Danh sách</span>
+        </button>
+
+        <button type="button" class="bnav-btn" data-nav="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Trắc nghiệm</span>
+        </button>
+
+        <button type="button" class="bnav-btn" data-nav="notebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="bnav-badge" id="bnav-notebook-badge" hidden>0</span>
+          <span>Sổ tay</span>
+        </button>
+
+        <button type="button" class="bnav-btn" data-nav="account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Tài khoản</span>
+        </button>
+      </div>
+    </nav>
   </header>
 
   <main class="container">
@@ -2312,8 +2393,9 @@
     <section class="paywall-shell" id="paywall-panel" hidden aria-label="Mở khóa gói VIP HSK 3 đến 6">
       <div class="panel-card">
         <div class="vip-hero-banner">
-          <div class="vip-tag">✦ Gói VIP Thư Pháp HSK 1–6</div>
+          <div class="vip-tag">✦ Cày HSK • Gói VIP Trọn Đời</div>
           <h2 id="paywall-heading">Mở khóa trọn bộ HSK 3–6</h2>
+          <p class="vip-hero-sub">Chinh phục 5.002 từ vựng HSK 1–6</p>
           <div class="vip-price-line">
             <span class="vip-price-num">199.000đ</span>
             <span class="vip-price-badge">Vĩnh viễn</span>
@@ -2492,8 +2574,8 @@
         <div class="profile-card">
           <div class="profile-top">
             <div>
-              <div class="profile-name" id="acc-profile-name">Khách học HSK</div>
-              <div class="profile-email" id="acc-profile-email">Chưa đăng nhập Email</div>
+              <div class="profile-name" id="acc-profile-name">Thành viên Cày HSK</div>
+              <div class="profile-email" id="acc-profile-email">Chinh phục 5.002 từ vựng HSK 1–6</div>
             </div>
             <span class="vip-status-pill free" id="acc-vip-pill">TÀI KHOẢN MIỄN PHÍ</span>
           </div>
@@ -2529,8 +2611,9 @@
 
         <div class="panel-card">
           <div class="vip-hero-banner">
-            <div class="vip-tag">✦ Gói VIP Thư Pháp HSK 1–6</div>
+            <div class="vip-tag">✦ Cày HSK • Gói VIP Trọn Đời</div>
             <h2>Mở khóa trọn bộ HSK 3–6</h2>
+            <p class="vip-hero-sub">Chinh phục 5.002 từ vựng HSK 1–6</p>
             <div class="vip-price-line">
               <span class="vip-price-num">199.000đ</span>
               <span class="vip-price-badge">Vĩnh viễn</span>
@@ -2596,7 +2679,7 @@
   <div class="sheet-backdrop" id="level-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <div class="sheet-dialog">
       <div class="sheet-head">
-        <h3 id="sheet-title">Chọn cấp độ HSK &amp; Bài học</h3>
+        <h3 id="sheet-title">Cày HSK — Chọn cấp độ &amp; Bài học</h3>
         <button type="button" class="sheet-close-btn" id="close-level-sheet" aria-label="Đóng">✕</button>
       </div>
 
@@ -2607,57 +2690,6 @@
       <div class="lesson-chips" id="sheet-lesson-chips"></div>
     </div>
   </div>
-
-  <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
-  <nav class="bottom-nav" aria-label="Điều hướng chính">
-    <div class="bottom-nav-inner">
-      <button type="button" class="bnav-btn is-active" data-nav="flashcard" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-          <path d="M8 9h8"></path>
-          <path d="M8 13h5"></path>
-        </svg>
-        <span>Thẻ học</span>
-      </button>
-
-      <button type="button" class="bnav-btn" data-nav="list">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="8" y1="6" x2="21" y2="6"></line>
-          <line x1="8" y1="12" x2="21" y2="12"></line>
-          <line x1="8" y1="18" x2="21" y2="18"></line>
-          <line x1="3" y1="6" x2="3.01" y2="6"></line>
-          <line x1="3" y1="12" x2="3.01" y2="12"></line>
-          <line x1="3" y1="18" x2="3.01" y2="18"></line>
-        </svg>
-        <span>Danh sách</span>
-      </button>
-
-      <button type="button" class="bnav-btn" data-nav="quiz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 11l3 3L22 4"></path>
-          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-        </svg>
-        <span>Trắc nghiệm</span>
-      </button>
-
-      <button type="button" class="bnav-btn" data-nav="notebook">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
-        <span class="bnav-badge" id="bnav-notebook-badge" hidden>0</span>
-        <span>Sổ tay</span>
-      </button>
-
-      <button type="button" class="bnav-btn" data-nav="account">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span>Tài khoản</span>
-      </button>
-    </div>
-  </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3262,10 +3294,10 @@
       const vip = isCurrentUserVip();
       const loggedIn = Boolean(state.user.email);
 
-      accProfileNameEl.textContent = loggedIn ? (state.user.name || "Người học HSK") : "Khách học HSK";
-      accProfileEmailEl.textContent = loggedIn ? state.user.email : "Chưa đăng nhập Email";
+      accProfileNameEl.textContent = loggedIn ? (state.user.name || "Thành viên Cày HSK") : "Thành viên Cày HSK";
+      accProfileEmailEl.textContent = loggedIn ? state.user.email : "Chinh phục 5.002 từ vựng HSK 1–6";
       accVipPillEl.className = `vip-status-pill ${vip ? "vip" : "free"}`;
-      accVipPillEl.textContent = vip ? "✦ THÀNH VIÊN VIP HSK 1–6" : "MIỄN PHÍ (HSK 1–2)";
+      accVipPillEl.textContent = vip ? "✦ THÀNH VIÊN VIP CÀY HSK" : "MIỄN PHÍ (HSK 1–2)";
       accLogoutRowEl.hidden = !loggedIn;
       updateHeaderMetrics();
     }
