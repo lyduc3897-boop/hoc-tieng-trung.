@@ -1322,15 +1322,24 @@
     }
 
     .flashcard.flashcard-single {
-      height: 368px;
+      height: 386px;
     }
 
     .flashcard.flashcard-single .hanzi {
-      font-size: clamp(3.6rem, 12vw, 4.8rem);
+      font-size: clamp(5.25rem, 22vw, 7rem);
+      line-height: 1.08;
     }
 
     .flashcard.flashcard-single .hanzi.long-word {
-      font-size: clamp(2.8rem, 9.5vw, 3.7rem);
+      font-size: clamp(3.9rem, 16.5vw, 5.4rem);
+    }
+
+    .flashcard.flashcard-single .hanzi.very-long-word {
+      font-size: clamp(3rem, 12.5vw, 4.3rem);
+    }
+
+    .flashcard.flashcard-single .pinyin {
+      font-size: clamp(1.5rem, 4.6vw, 1.75rem);
     }
 
     .single-controls {
@@ -1671,30 +1680,63 @@
 
     /* Front Center */
     .front-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      margin: auto 0;
-      padding: 8px 0;
+      width: 100%;
+      padding: 6px 4px;
     }
 
     .hanzi {
       font-family: var(--font-zh);
-      font-size: 4rem;
+      font-size: clamp(4.85rem, 15vw, 5.25rem);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.12;
       color: var(--text-primary);
       letter-spacing: 0.03em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(180, 83, 9, 0.12);
+      word-break: keep-all;
     }
 
     .hanzi.long-word {
-      font-size: 3.1rem;
+      font-size: clamp(3.75rem, 11.5vw, 4.05rem);
+    }
+
+    .hanzi.very-long-word {
+      font-size: clamp(2.85rem, 9vw, 3.25rem);
     }
 
     .pinyin {
-      font-size: 1.2rem;
+      font-size: clamp(1.35rem, 3.8vw, 1.55rem);
       font-weight: 600;
       color: var(--accent);
       letter-spacing: 0.02em;
+    }
+
+    /* Vermilion Imperial Seal Stamp */
+    .card-seal {
+      position: absolute;
+      right: 16px;
+      bottom: 48px;
+      pointer-events: none;
+      user-select: none;
+      font-family: var(--font-zh);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: rgba(220, 38, 38, 0.85);
+      background: rgba(220, 38, 38, 0.05);
+      border: 1.5px solid rgba(220, 38, 38, 0.72);
+      outline: 1px solid rgba(220, 38, 38, 0.25);
+      outline-offset: 2px;
+      border-radius: 5px;
+      padding: 3px 6px;
+      transform: rotate(-4deg);
     }
 
     /* Card Bottom Hint */
@@ -1724,9 +1766,10 @@
 
     .back-hanzi {
       font-family: var(--font-zh);
-      font-size: 1.35rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--text-primary);
+      text-shadow: 0 2px 10px rgba(180, 83, 9, 0.12);
     }
 
     .back-pinyin {
@@ -1931,11 +1974,20 @@
 
     .quiz-hanzi {
       font-family: var(--font-zh);
-      font-size: clamp(3.2rem, 8.5vw, 4.4rem);
+      font-size: clamp(4.15rem, 13.5vw, 5.75rem);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.14;
       color: var(--text-primary);
       margin-bottom: 16px;
+      text-shadow: 0 2px 10px rgba(180, 83, 9, 0.12);
+    }
+
+    .quiz-hanzi.long-word {
+      font-size: clamp(3.3rem, 10.5vw, 4.5rem);
+    }
+
+    .quiz-hanzi.very-long-word {
+      font-size: clamp(2.65rem, 8.5vw, 3.6rem);
     }
 
     .quiz-speak-btn {
@@ -2216,7 +2268,7 @@
 
     .review-hanzi {
       font-family: var(--font-zh);
-      font-size: 1.08rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -2401,11 +2453,17 @@
       }
 
       .flashcard {
-        height: 335px;
+        height: 350px;
       }
 
       .flashcard.flashcard-single {
-        height: 348px;
+        height: 372px;
+      }
+
+      .card-seal {
+        right: 14px;
+        bottom: 44px;
+        font-size: 0.64rem;
       }
 
       .card-face {
@@ -4183,6 +4241,9 @@
       card.setAttribute("aria-pressed", String(isFlipped));
       card.setAttribute("aria-label", `Thẻ từ vựng ${item.hanzi} (${item.pinyin}). Chạm để lật thẻ.`);
 
+      const hanziSizeClass =
+        item.hanzi.length >= 4 ? " very-long-word" : item.hanzi.length === 3 ? " long-word" : "";
+
       card.innerHTML = `
         <div class="flashcard-inner">
           <div class="card-face card-front">
@@ -4204,9 +4265,11 @@
             </div>
 
             <div class="front-center">
-              <div class="hanzi${item.hanzi.length >= 3 ? " long-word" : ""}">${escapeHtml(item.hanzi)}</div>
+              <div class="hanzi${hanziSizeClass}">${escapeHtml(item.hanzi)}</div>
               <div class="pinyin">${escapeHtml(item.pinyin)}</div>
             </div>
+
+            <span class="card-seal" aria-hidden="true">${escapeHtml(state.activeLevel)}</span>
 
             <div class="card-footer">
               ${FLIP_SVG}
@@ -4702,7 +4765,7 @@
 
         <div class="quiz-prompt">
           <div class="quiz-prompt-label">Chọn nghĩa tiếng Việt đúng cho từ sau</div>
-          <div class="quiz-hanzi">${escapeHtml(item.hanzi)}</div>
+          <div class="quiz-hanzi${item.hanzi.length >= 4 ? " very-long-word" : item.hanzi.length === 3 ? " long-word" : ""}">${escapeHtml(item.hanzi)}</div>
           <button
             type="button"
             class="quiz-speak-btn"
