@@ -1,16 +1,151 @@
 ﻿chu_de,han_tu,pinyin,nghia,vi_du_han,vi_du_pinyin,vi_du_nghia
 Giao tiếp,你好,nǐ hǎo,Xin chào,你好，我叫小明。,"Nǐ hǎo, wǒ jiào Xiǎomíng.","Xin chào, tôi tên là Tiểu Minh."
 Giao tiếp,谢谢,xièxie,Cảm ơn,谢谢你的帮助！,Xièxie nǐ de bāngzhù!,Cảm ơn sự giúp đỡ của bạn!
-Giao tiếp,对不起,duìbuqǐ,Xin lỗi,对不起，我来晚了。,"Duìbuqǐ, wǒ lái wǎn le.","Xin lỗi, tôi đến muộn rồi."
+Giao tiếp,对不起,duìbuqǐ,Xin lỗi,对不起，我迟到了。,"Duìbuqǐ, wǒ chídào le.","Xin lỗi, tôi đến muộn rồi."
 Giao tiếp,再见,zàijiàn,Tạm biệt,明天见，再见！,"Míngtiān jiàn, zàijiàn!","Hẹn gặp ngày mai, tạm biệt!"
 Giao tiếp,不客气,bú kèqi,Không có gì,谢谢你！— 不客气。,Xièxie nǐ! — Bú kèqi.,Cảm ơn bạn! — Không có gì.
+Giao tiếp,没关系,méi guānxi,Không sao đâu,对不起！— 没关系。,Duìbuqǐ! — Méi guānxi.,Xin lỗi! — Không sao đâu.
+Giao tiếp,请,qǐng,"Mời, xin vui lòng",请坐，请喝茶。,"Qǐng zuò, qǐng hē chá.","Mời ngồi, mời uống trà."
+Giao tiếp,喂,wèi,A lô (nghe điện thoại),喂，请问是王老师吗？,"Wèi, qǐngwèn shì Wáng lǎoshī ma?","A lô, xin hỏi có phải thầy Vương không ạ?"
+Giao tiếp,什么,shénme,Cái gì,你叫什么名字？,Nǐ jiào shénme míngzi?,Bạn tên là gì?
+Giao tiếp,谁,shéi,Ai,那个人是谁？,Nàge rén shì shéi?,Người kia là ai?
+Giao tiếp,哪儿,nǎr,Ở đâu,你去哪儿？,Nǐ qù nǎr?,Bạn đi đâu thế?
+Giao tiếp,怎么,zěnme,"Như thế nào, làm sao",这个字怎么读？,Zhège zì zěnme dú?,Chữ này đọc như thế nào?
+Giao tiếp,怎么样,zěnmeyàng,"Thế nào, ra sao",今天天气怎么样？,Jīntiān tiānqì zěnmeyàng?,Thời tiết hôm nay thế nào?
+Giao tiếp,多少,duōshao,Bao nhiêu,这个杯子多少钱？,Zhège bēizi duōshao qián?,Cái cốc này bao nhiêu tiền?
+Giao tiếp,吗,ma,Không (trợ từ nghi vấn),你是老师吗？,Nǐ shì lǎoshī ma?,Bạn có phải là giáo viên không?
 Con người,人,rén,Người,我是越南人。,Wǒ shì Yuènán rén.,Tôi là người Việt Nam.
 Con người,朋友,péngyou,Bạn bè,他是我的好朋友。,Tā shì wǒ de hǎo péngyou.,Anh ấy là bạn tốt của tôi.
 Con người,老师,lǎoshī,Giáo viên,她是我的汉语老师。,Tā shì wǒ de Hànyǔ lǎoshī.,Cô ấy là giáo viên tiếng Trung của tôi.
 Con người,学生,xuésheng,"Học sinh, sinh viên",我是大学生。,Wǒ shì dàxuéshēng.,Tôi là sinh viên đại học.
 Con người,家,jiā,"Nhà, gia đình",我爱我的家。,Wǒ ài wǒ de jiā.,Tôi yêu gia đình của tôi.
+Con người,我,wǒ,"Tôi, tớ",我喜欢学习汉语。,Wǒ xǐhuan xuéxí Hànyǔ.,Tôi thích học tiếng Trung.
+Con người,你,nǐ,"Bạn, cậu",你今天忙吗？,Nǐ jīntiān máng ma?,Hôm nay bạn có bận không?
+Con người,他,tā,"Anh ấy, ông ấy",他是我哥哥。,Tā shì wǒ gēge.,Anh ấy là anh trai tôi.
+Con người,她,tā,"Cô ấy, bà ấy",她很漂亮。,Tā hěn piàoliang.,Cô ấy rất xinh đẹp.
+Con người,我们,wǒmen,"Chúng tôi, chúng ta",我们都是学生。,Wǒmen dōu shì xuésheng.,Chúng tôi đều là học sinh.
+Con người,爸爸,bàba,"Bố, ba",我爸爸是医生。,Wǒ bàba shì yīshēng.,Bố tôi là bác sĩ.
+Con người,妈妈,māma,"Mẹ, má",妈妈做的菜很好吃。,Māma zuò de cài hěn hǎochī.,Món ăn mẹ nấu rất ngon.
+Con người,儿子,érzi,Con trai,她有一个儿子。,Tā yǒu yí ge érzi.,Cô ấy có một cậu con trai.
+Con người,女儿,nǚ'ér,Con gái,我女儿今年五岁。,Wǒ nǚ'ér jīnnián wǔ suì.,Con gái tôi năm nay năm tuổi.
+Con người,同学,tóngxué,Bạn học,他是我的大学同学。,Tā shì wǒ de dàxué tóngxué.,Anh ấy là bạn học đại học của tôi.
+Con người,医生,yīshēng,Bác sĩ,他在医院做医生。,Tā zài yīyuàn zuò yīshēng.,Anh ấy làm bác sĩ ở bệnh viện.
+Con người,先生,xiānsheng,"Ông, ngài, tiên sinh",李先生，您好！,"Lǐ xiānsheng, nín hǎo!",Chào ông Lý!
+Con người,小姐,xiǎojiě,"Cô, tiểu thư",王小姐不在家。,Wáng xiǎojiě bú zài jiā.,Cô Vương không có ở nhà.
+Con người,名字,míngzi,Tên,你的名字很好听。,Nǐ de míngzi hěn hǎotīng.,Tên của bạn nghe rất hay.
 Đời sống,水,shuǐ,Nước,我想喝一杯水。,Wǒ xiǎng hē yì bēi shuǐ.,Tôi muốn uống một cốc nước.
 Đời sống,学习,xuéxí,Học tập,我每天学习汉语。,Wǒ měitiān xuéxí Hànyǔ.,Tôi học tiếng Trung mỗi ngày.
 Đời sống,喜欢,xǐhuan,Thích,我很喜欢喝茶。,Wǒ hěn xǐhuan hē chá.,Tôi rất thích uống trà.
 Đời sống,茶,chá,Trà,请喝一杯热茶。,Qǐng hē yì bēi rè chá.,Mời uống một tách trà nóng.
 Đời sống,吃,chī,Ăn,我喜欢吃苹果。,Wǒ xǐhuan chī píngguǒ.,Tôi thích ăn táo.
+Đời sống,米饭,mǐfàn,Cơm,中午我吃米饭。,Zhōngwǔ wǒ chī mǐfàn.,Buổi trưa tôi ăn cơm.
+Đời sống,水果,shuǐguǒ,"Hoa quả, trái cây",桌子上有很多水果。,Zhuōzi shàng yǒu hěn duō shuǐguǒ.,Trên bàn có rất nhiều hoa quả.
+Đời sống,苹果,píngguǒ,Quả táo,我想买五个苹果。,Wǒ xiǎng mǎi wǔ ge píngguǒ.,Tôi muốn mua năm quả táo.
+Đời sống,菜,cài,"Món ăn, rau",你喜欢吃中国菜吗？,Nǐ xǐhuan chī Zhōngguó cài ma?,Bạn có thích ăn món Trung Quốc không?
+Đời sống,杯子,bēizi,"Cái cốc, cái ly",这个杯子很漂亮。,Zhège bēizi hěn piàoliang.,Cái cốc này rất đẹp.
+Đời sống,钱,qián,Tiền,我没有带钱。,Wǒ méiyǒu dài qián.,Tôi không mang theo tiền.
+Đời sống,衣服,yīfu,Quần áo,她买了一件新衣服。,Tā mǎi le yí jiàn xīn yīfu.,Cô ấy đã mua một bộ quần áo mới.
+Đời sống,书,shū,Sách,我喜欢看书。,Wǒ xǐhuan kàn shū.,Tôi thích đọc sách.
+Đời sống,汉语,Hànyǔ,"Tiếng Hán, tiếng Trung",汉语不太难。,Hànyǔ bú tài nán.,Tiếng Trung không quá khó.
+Đời sống,字,zì,Chữ viết,我会写这个汉字。,Wǒ huì xiě zhège Hànzì.,Tôi biết viết chữ Hán này.
+Đời sống,桌子,zhuōzi,Cái bàn,书在桌子上。,Shū zài zhuōzi shàng.,Quyển sách ở trên bàn.
+Đời sống,椅子,yǐzi,Cái ghế,猫在椅子下面。,Māo zài yǐzi xiàmiàn.,Con mèo ở dưới cái ghế.
+Đời sống,电视,diànshì,Ti vi,爸爸正在看电视。,Bàba zhèngzài kàn diànshì.,Bố đang xem ti vi.
+Đời sống,电脑,diànnǎo,Máy tính,我用电脑工作。,Wǒ yòng diànnǎo gōngzuò.,Tôi dùng máy tính để làm việc.
+Đời sống,电影,diànyǐng,Phim ảnh,明天我们去看电影吧。,Míngtiān wǒmen qù kàn diànyǐng ba.,Ngày mai chúng ta đi xem phim nhé.
+Đời sống,猫,māo,Con mèo,我家有一只小猫。,Wǒ jiā yǒu yì zhī xiǎo māo.,Nhà tôi có một con mèo nhỏ.
+Đời sống,狗,gǒu,Con chó,那只小狗很可爱。,Nà zhī xiǎo gǒu hěn kě'ài.,Chú chó nhỏ kia rất đáng yêu.
+Đời sống,天气,tiānqì,Thời tiết,今天的天气很暖和。,Jīntiān de tiānqì hěn nuǎnhuo.,Thời tiết hôm nay rất ấm áp.
+Đời sống,东西,dōngxi,"Đồ vật, thứ",我去商店买点儿东西。,Wǒ qù shāngdiàn mǎi diǎnr dōngxi.,Tôi đi cửa hàng mua chút đồ.
+Thời gian,今天,jīntiān,Hôm nay,今天是星期天。,Jīntiān shì Xīngqītiān.,Hôm nay là Chủ nhật.
+Thời gian,明天,míngtiān,Ngày mai,明天我要去学校。,Míngtiān wǒ yào qù xuéxiào.,Ngày mai tôi phải đến trường.
+Thời gian,昨天,zuótiān,Hôm qua,昨天下雨了。,Zuótiān xiàyǔ le.,Hôm qua trời đã mưa.
+Thời gian,上午,shàngwǔ,Buổi sáng,我上午有两节课。,Wǒ shàngwǔ yǒu liǎng jié kè.,Buổi sáng tôi có hai tiết học.
+Thời gian,中午,zhōngwǔ,Buổi trưa,你中午在哪儿吃饭？,Nǐ zhōngwǔ zài nǎr chīfàn?,Buổi trưa bạn ăn cơm ở đâu?
+Thời gian,下午,xiàwǔ,Buổi chiều,下午三点见。,Xiàwǔ sān diǎn jiàn.,Hẹn gặp lúc 3 giờ chiều.
+Thời gian,年,nián,Năm,我在中国住了三年。,Wǒ zài Zhōngguó zhù le sān nián.,Tôi đã sống ở Trung Quốc ba năm.
+Thời gian,月,yuè,Tháng,现在是十二月。,Xiànzài shì shí'èr yuè.,Bây giờ là tháng mười hai.
+Thời gian,日,rì,Ngày (trong ngày tháng),今天是五月一日。,Jīntiān shì wǔ yuè yī rì.,Hôm nay là ngày 1 tháng 5.
+Thời gian,星期,xīngqī,"Tuần, thứ",今天星期几？,Jīntiān xīngqī jǐ?,Hôm nay là thứ mấy?
+Thời gian,点,diǎn,Giờ,现在八点了。,Xiànzài bā diǎn le.,Bây giờ là 8 giờ rồi.
+Thời gian,分钟,fēnzhōng,Phút,请等我十分钟。,Qǐng děng wǒ shí fēnzhōng.,Xin vui lòng đợi tôi 10 phút.
+Thời gian,现在,xiànzài,"Bây giờ, hiện tại",现在几点了？,Xiànzài jǐ diǎn le?,Bây giờ là mấy giờ rồi?
+Thời gian,时候,shíhou,"Lúc, khi",你什么时候回家？,Nǐ shénme shíhou huí jiā?,Khi nào bạn về nhà?
+Thời gian,岁,suì,Tuổi,你今年多大了？我二十岁。,Nǐ jīnnián duō dà le? Wǒ èrshí suì.,Năm nay bạn bao nhiêu tuổi? Tôi 20 tuổi.
+Số đếm,一,yī,Số một,我有一本书。,Wǒ yǒu yì běn shū.,Tôi có một quyển sách.
+Số đếm,二,èr,Số hai,一、二、三，开始！,"Yī, èr, sān, kāishǐ!","Một, hai, ba, bắt đầu!"
+Số đếm,三,sān,Số ba,我家有三口人。,Wǒ jiā yǒu sān kǒu rén.,Nhà tôi có ba người.
+Số đếm,四,sì,Số bốn,桌子上有四个苹果。,Zhuōzi shàng yǒu sì ge píngguǒ.,Trên bàn có bốn quả táo.
+Số đếm,五,wǔ,Số năm,我五点回家。,Wǒ wǔ diǎn huí jiā.,Tôi về nhà lúc 5 giờ.
+Số đếm,六,liù,Số sáu,今天是星期六。,Jīntiān shì Xīngqīliù.,Hôm nay là thứ Bảy.
+Số đếm,七,qī,Số bảy,一个星期有七天。,Yí ge xīngqī yǒu qī tiān.,Một tuần có bảy ngày.
+Số đếm,八,bā,Số tám,我们八点上课。,Wǒmen bā diǎn shàngkè.,Chúng tôi vào học lúc 8 giờ.
+Số đếm,九,jiǔ,Số chín,九月开学了。,Jiǔ yuè kāixué le.,Tháng 9 khai giảng rồi.
+Số đếm,十,shí,Số mười,这本书十块钱。,Zhè běn shū shí kuài qián.,Quyển sách này 10 tệ.
+Số đếm,几,jǐ,"Mấy, vài",你有几个好朋友？,Nǐ yǒu jǐ ge hǎo péngyou?,Bạn có mấy người bạn tốt?
+Số đếm,个,gè,"Cái, chiếc, người (lượng từ)",我买了一个新杯子。,Wǒ mǎi le yí ge xīn bēizi.,Tôi đã mua một cái cốc mới.
+Số đếm,本,běn,"Quyển, cuốn (lượng từ sách)",这是一本汉语书。,Zhè shì yì běn Hànyǔ shū.,Đây là một quyển sách tiếng Trung.
+Số đếm,块,kuài,"Đồng, tệ (đơn vị tiền)",这件衣服一百块。,Zhè jiàn yīfu yìbǎi kuài.,Chiếc áo này 100 tệ.
+Số đếm,一点儿,yìdiǎnr,"Một chút, một ít",我会说一点儿汉语。,Wǒ huì shuō yìdiǎnr Hànyǔ.,Tôi biết nói một chút tiếng Trung.
+Địa điểm,学校,xuéxiào,Trường học,我们的学校很大。,Wǒmen de xuéxiào hěn dà.,Trường học của chúng tôi rất lớn.
+Địa điểm,饭馆,fànguǎn,"Quán ăn, nhà hàng",这家饭馆的菜很好吃。,Zhè jiā fànguǎn de cài hěn hǎochī.,Món ăn của nhà hàng này rất ngon.
+Địa điểm,商店,shāngdiàn,"Cửa hàng, tiệm",我去商店买衣服。,Wǒ qù shāngdiàn mǎi yīfu.,Tôi đến cửa hàng mua quần áo.
+Địa điểm,医院,yīyuàn,Bệnh viện,医院在学校前面。,Yīyuàn zài xuéxiào qiánmiàn.,Bệnh viện ở phía trước trường học.
+Địa điểm,火车站,huǒchēzhàn,Ga tàu hỏa,请问火车站在哪儿？,Qǐngwèn huǒchēzhàn zài nǎr?,Xin hỏi ga tàu hỏa ở đâu?
+Địa điểm,中国,Zhōngguó,Trung Quốc,我很想去中国旅游。,Wǒ hěn xiǎng qù Zhōngguó lǚyóu.,Tôi rất muốn đi du lịch Trung Quốc.
+Địa điểm,北京,Běijīng,Bắc Kinh,北京是中国的首都。,Běijīng shì Zhōngguó de shǒudū.,Bắc Kinh là thủ đô của Trung Quốc.
+Địa điểm,上,shàng,"Trên, phía trên",电脑在桌子上。,Diànnǎo zài zhuōzi shàng.,Máy tính ở trên bàn.
+Địa điểm,下,xià,"Dưới, phía dưới",小狗在桌子下。,Xiǎo gǒu zài zhuōzi xià.,Chú chó nhỏ ở dưới bàn.
+Địa điểm,前面,qiánmiàn,Phía trước,前面就是商店。,Qiánmiàn jiù shì shāngdiàn.,Phía trước chính là cửa hàng.
+Địa điểm,后面,hòumiàn,Phía sau,学校后面有一个公园。,Xuéxiào hòumiàn yǒu yí ge gōngyuán.,Phía sau trường học có một công viên.
+Địa điểm,里,lǐ,"Trong, bên trong",书包里有很多书。,Shūbāo lǐ yǒu hěn duō shū.,Trong cặp sách có rất nhiều sách.
+Địa điểm,飞机,fēijī,Máy bay,我坐飞机去北京。,Wǒ zuò fēijī qù Běijīng.,Tôi đi máy bay tới Bắc Kinh.
+Địa điểm,出租车,chūzūchē,Xe taxi,我们坐出租车去吧。,Wǒmen zuò chūzūchē qù ba.,Chúng ta đi taxi đến đó nhé.
+Hành động,是,shì,Là,我是老师。,Wǒ shì lǎoshī.,Tôi là giáo viên.
+Hành động,有,yǒu,Có,我有很多朋友。,Wǒ yǒu hěn duō péngyou.,Tôi có rất nhiều bạn bè.
+Hành động,看,kàn,"Xem, nhìn, đọc",我在看书。,Wǒ zài kàn shū.,Tôi đang đọc sách.
+Hành động,听,tīng,Nghe,请听我说。,Qǐng tīng wǒ shuō.,Xin hãy nghe tôi nói.
+Hành động,说话,shuōhuà,Nói chuyện,请不要大声说话。,Qǐng búyào dàshēng shuōhuà.,Xin đừng nói chuyện lớn tiếng.
+Hành động,读,dú,Đọc (thành tiếng),请跟我一起读。,Qǐng gēn wǒ yìqǐ dú.,Mời đọc cùng với tôi.
+Hành động,写,xiě,Viết,他在写汉字。,Tā zài xiě Hànzì.,Anh ấy đang viết chữ Hán.
+Hành động,看见,kànjiàn,Nhìn thấy,我看见王老师了。,Wǒ kànjiàn Wáng lǎoshī le.,Tôi đã nhìn thấy thầy Vương rồi.
+Hành động,叫,jiào,"Gọi, tên là",我叫明德。,Wǒ jiào Míngdé.,Tôi tên là Minh Đức.
+Hành động,来,lái,"Đến, tới",欢迎你来我家玩。,Huānyíng nǐ lái wǒ jiā wán.,Chào mừng bạn đến nhà tôi chơi.
+Hành động,回,huí,"Về, trở về",你几点回家？,Nǐ jǐ diǎn huí jiā?,Mấy giờ bạn về nhà?
+Hành động,去,qù,Đi,明天我去医院。,Míngtiān wǒ qù yīyuàn.,Ngày mai tôi đi bệnh viện.
+Hành động,喝,hē,Uống,你想喝什么？,Nǐ xiǎng hē shénme?,Bạn muốn uống gì?
+Hành động,睡觉,shuìjiào,Ngủ,我每天十一点睡觉。,Wǒ měitiān shíyī diǎn shuìjiào.,Mỗi ngày tôi đi ngủ lúc 11 giờ.
+Hành động,打电话,dǎ diànhuà,Gọi điện thoại,妈妈正在打电话。,Māma zhèngzài dǎ diànhuà.,Mẹ đang gọi điện thoại.
+Hành động,做,zuò,"Làm, nấu",你在做什么呢？,Nǐ zài zuò shénme ne?,Bạn đang làm gì thế?
+Hành động,买,mǎi,Mua,我想买一台新电脑。,Wǒ xiǎng mǎi yì tái xīn diànnǎo.,Tôi muốn mua một chiếc máy tính mới.
+Hành động,开,kāi,"Mở, lái (xe)",他会开车。,Tā huì kāi chē.,Anh ấy biết lái xe.
+Hành động,坐,zuò,"Ngồi, đi (phương tiện)",请坐这里。,Qǐng zuò zhèlǐ.,Mời ngồi ở đây.
+Hành động,住,zhù,"Sống, ở",你住在哪儿？,Nǐ zhù zài nǎr?,Bạn sống ở đâu?
+Hành động,工作,gōngzuò,"Làm việc, công việc",我在北京工作。,Wǒ zài Běijīng gōngzuò.,Tôi làm việc ở Bắc Kinh.
+Hành động,下雨,xiàyǔ,Trời mưa,外面下雨了。,Wàimiàn xiàyǔ le.,Bên ngoài trời mưa rồi.
+Hành động,爱,ài,"Yêu, thích",我爱我的爸爸妈妈。,Wǒ ài wǒ de bàba māma.,Tôi yêu bố mẹ của tôi.
+Hành động,想,xiǎng,"Muốn, nhớ, nghĩ",我想学汉语。,Wǒ xiǎng xué Hànyǔ.,Tôi muốn học tiếng Trung.
+Hành động,认识,rènshi,Quen biết,很高兴认识你！,Hěn gāoxìng rènshi nǐ!,Rất vui được quen biết bạn!
+Tính từ & Khác,会,huì,"Biết (qua học tập), sẽ",我会说汉语。,Wǒ huì shuō Hànyǔ.,Tôi biết nói tiếng Trung.
+Tính từ & Khác,能,néng,Có thể,你能帮我吗？,Nǐ néng bāng wǒ ma?,Bạn có thể giúp tôi không?
+Tính từ & Khác,好,hǎo,"Tốt, khỏe, được",你的汉语很好。,Nǐ de Hànyǔ hěn hǎo.,Tiếng Trung của bạn rất tốt.
+Tính từ & Khác,大,dà,"To, lớn",这个苹果很大。,Zhège píngguǒ hěn dà.,Quả táo này rất to.
+Tính từ & Khác,小,xiǎo,"Nhỏ, bé",这只小猫很可爱。,Zhè zhī xiǎo māo hěn kě'ài.,Chú mèo nhỏ này rất dễ thương.
+Tính từ & Khác,多,duō,Nhiều,这里人很多。,Zhèlǐ rén hěn duō.,Ở đây rất đông người.
+Tính từ & Khác,少,shǎo,Ít,今天学生很少。,Jīntiān xuésheng hěn shǎo.,Hôm nay học sinh rất ít.
+Tính từ & Khác,冷,lěng,Lạnh,今天天气很冷。,Jīntiān tiānqì hěn lěng.,Thời tiết hôm nay rất lạnh.
+Tính từ & Khác,热,rè,Nóng,今天太热了。,Jīntiān tài rè le.,Hôm nay nóng quá.
+Tính từ & Khác,高兴,gāoxìng,"Vui mừng, phấn khởi",见到你我很高兴。,Jiàndào nǐ wǒ hěn gāoxìng.,Gặp được bạn tôi rất vui.
+Tính từ & Khác,漂亮,piàoliang,Xinh đẹp,这件衣服真漂亮。,Zhè jiàn yīfu zhēn piàoliang.,Chiếc áo này thật đẹp.
+Tính từ & Khác,不,bù,Không,我不是中国人。,Wǒ bú shì Zhōngguó rén.,Tôi không phải người Trung Quốc.
+Tính từ & Khác,没,méi,"Không có, chưa",我昨天没去学校。,Wǒ zuótiān méi qù xuéxiào.,Hôm qua tôi không đi học.
+Tính từ & Khác,很,hěn,Rất,我今天很开心。,Wǒ jīntiān hěn kāixīn.,Hôm nay tôi rất vui.
+Tính từ & Khác,太,tài,"Quá, lắm",这个菜太好吃了！,Zhège cài tài hǎochī le!,Món ăn này ngon quá đi!
+Tính từ & Khác,都,dōu,Đều,我们都喜欢学习汉语。,Wǒmen dōu xǐhuan xuéxí Hànyǔ.,Chúng tôi đều thích học tiếng Trung.
+Tính từ & Khác,和,hé,"Và, cùng với",我和朋友去看电影。,Wǒ hé péngyou qù kàn diànyǐng.,Tôi và bạn đi xem phim.
+Tính từ & Khác,在,zài,"Ở, đang",你在哪儿工作？,Nǐ zài nǎr gōngzuò?,Bạn làm việc ở đâu?
+Tính từ & Khác,的,de,Của (trợ từ kết cấu),这是老师的电脑。,Zhè shì lǎoshī de diànnǎo.,Đây là máy tính của giáo viên.
+Tính từ & Khác,了,le,Rồi (trợ từ hoàn thành),我吃了晚饭。,Wǒ chī le wǎnfàn.,Tôi đã ăn cơm tối rồi.
+Tính từ & Khác,呢,ne,"Còn... thì sao, nhé",我很好，你呢？,"Wǒ hěn hǎo, nǐ ne?","Tôi rất khỏe, còn bạn thì sao?"
+Tính từ & Khác,这,zhè,"Này, đây",这是我的书。,Zhè shì wǒ de shū.,Đây là sách của tôi.
+Tính từ & Khác,那,nà,"Kia, đó",那个人是我的老师。,Nàge rén shì wǒ de lǎoshī.,Người kia là giáo viên của tôi.
