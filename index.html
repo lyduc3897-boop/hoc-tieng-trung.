@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSK 1 Flashcards — 10 Từ Vựng Tiếng Trung Cơ Bản</title>
+  <title>HSK 1 Flashcards — Từ Vựng Tiếng Trung Cơ Bản</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -162,6 +162,116 @@
 
     .tab-panel[hidden] {
       display: none !important;
+    }
+
+    /* Topic Filter Bar */
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .topic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-vi);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 15px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+
+    .topic-chip:hover:not(.is-active) {
+      border-color: #fda4af;
+      color: var(--text-primary);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .topic-chip.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.25);
+    }
+
+    .topic-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border-radius: var(--radius-pill);
+      padding: 1px 7px;
+      transition: all 0.18s ease;
+    }
+
+    .topic-chip.is-active .topic-count {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* CSV Status / Local Fallback Banner */
+    .csv-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+
+    .csv-banner.show {
+      display: flex;
+    }
+
+    .csv-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      color: #b45309;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .csv-upload-label:hover {
+      background: #fef3c7;
+    }
+
+    .csv-upload-label input {
+      display: none;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
     }
 
     /* Quiz Section */
@@ -1137,7 +1247,7 @@
         <span class="badge-dot"></span>
         HSK 1 • Tiếng Trung Cơ Bản
       </div>
-      <h1>10 Từ Vựng Tiếng Trung Đầu Tiên</h1>
+      <h1><span id="vocab-total-heading">15</span> Từ Vựng Tiếng Trung Đầu Tiên</h1>
       <p>
         Bấm vào từng thẻ để lật xem nghĩa tiếng Việt và câu ví dụ. Nhấn nút loa để nghe phát âm chuẩn tiếng Trung (zh-CN).
       </p>
@@ -1178,10 +1288,20 @@
       </div>
     </nav>
 
+    <div class="csv-banner" id="csv-banner" role="note">
+      <span id="csv-banner-text">Đang dùng dữ liệu mặc định (trình duyệt chặn đọc file CSV trực tiếp qua <code>file://</code>). Mở qua GitHub Pages/máy chủ web hoặc chọn file để tải trực tiếp:</span>
+      <label class="csv-upload-label">
+        <span>Chọn file tuvung.csv</span>
+        <input type="file" id="csv-file-input" accept=".csv,text/csv" />
+      </label>
+    </div>
+
+    <div class="topic-bar" id="topic-bar" role="group" aria-label="Lọc từ vựng theo chủ đề"></div>
+
     <div class="tab-panel" id="panel-flashcard" role="tabpanel" aria-labelledby="tab-flashcard">
       <section class="toolbar" aria-label="Thanh điều khiển học tập">
         <div class="progress-group">
-          <span class="progress-label">Đã thuộc: <strong id="learned-count">0</strong> / 10</span>
+          <span class="progress-label">Đã thuộc: <strong id="learned-count">0</strong> / <span id="total-count">0</span></span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
@@ -1219,7 +1339,7 @@
         </div>
       </section>
 
-      <main class="cards-grid" id="cards-grid" aria-label="Danh sách 10 thẻ Flashcard HSK 1"></main>
+      <main class="cards-grid" id="cards-grid" aria-label="Danh sách thẻ Flashcard HSK 1"></main>
     </div>
 
     <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
@@ -1236,111 +1356,31 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const VOCABULARY = [
-      {
-        id: 1,
-        hanzi: "你好",
-        pinyin: "nǐ hǎo",
-        tag: "Giao tiếp",
-        meaning: "Xin chào",
-        exampleZh: "你好，我叫小明。",
-        examplePinyin: "Nǐ hǎo, wǒ jiào Xiǎomíng.",
-        exampleVi: "Xin chào, tôi tên là Tiểu Minh."
-      },
-      {
-        id: 2,
-        hanzi: "谢谢",
-        pinyin: "xièxie",
-        tag: "Giao tiếp",
-        meaning: "Cảm ơn",
-        exampleZh: "谢谢你的帮助！",
-        examplePinyin: "Xièxie nǐ de bāngzhù!",
-        exampleVi: "Cảm ơn sự giúp đỡ của bạn!"
-      },
-      {
-        id: 3,
-        hanzi: "对不起",
-        pinyin: "duìbuqǐ",
-        tag: "Giao tiếp",
-        meaning: "Xin lỗi",
-        exampleZh: "对不起，我来晚了。",
-        examplePinyin: "Duìbuqǐ, wǒ lái wǎn le.",
-        exampleVi: "Xin lỗi, tôi đến muộn rồi."
-      },
-      {
-        id: 4,
-        hanzi: "再见",
-        pinyin: "zàijiàn",
-        tag: "Giao tiếp",
-        meaning: "Tạm biệt",
-        exampleZh: "明天见，再见！",
-        examplePinyin: "Míngtiān jiàn, zàijiàn!",
-        exampleVi: "Hẹn gặp ngày mai, tạm biệt!"
-      },
-      {
-        id: 5,
-        hanzi: "水",
-        pinyin: "shuǐ",
-        tag: "Danh từ",
-        meaning: "Nước",
-        exampleZh: "我想喝一杯水。",
-        examplePinyin: "Wǒ xiǎng hē yì bēi shuǐ.",
-        exampleVi: "Tôi muốn uống một cốc nước."
-      },
-      {
-        id: 6,
-        hanzi: "人",
-        pinyin: "rén",
-        tag: "Danh từ",
-        meaning: "Người",
-        exampleZh: "我是越南人。",
-        examplePinyin: "Wǒ shì Yuènán rén.",
-        exampleVi: "Tôi là người Việt Nam."
-      },
-      {
-        id: 7,
-        hanzi: "学习",
-        pinyin: "xuéxí",
-        tag: "Động từ",
-        meaning: "Học tập",
-        exampleZh: "我每天学习汉语。",
-        examplePinyin: "Wǒ měitiān xuéxí Hànyǔ.",
-        exampleVi: "Tôi học tiếng Trung mỗi ngày."
-      },
-      {
-        id: 8,
-        hanzi: "朋友",
-        pinyin: "péngyou",
-        tag: "Danh từ",
-        meaning: "Bạn bè",
-        exampleZh: "他是我的好朋友。",
-        examplePinyin: "Tā shì wǒ de hǎo péngyou.",
-        exampleVi: "Anh ấy là bạn tốt của tôi."
-      },
-      {
-        id: 9,
-        hanzi: "喜欢",
-        pinyin: "xǐhuan",
-        tag: "Động từ",
-        meaning: "Thích",
-        exampleZh: "我很喜欢喝茶。",
-        examplePinyin: "Wǒ hěn xǐhuan hē chá.",
-        exampleVi: "Tôi rất thích uống trà."
-      },
-      {
-        id: 10,
-        hanzi: "老师",
-        pinyin: "lǎoshī",
-        tag: "Danh từ",
-        meaning: "Giáo viên",
-        exampleZh: "她是我的汉语老师。",
-        examplePinyin: "Tā shì wǒ de Hànyǔ lǎoshī.",
-        exampleVi: "Cô ấy là giáo viên tiếng Trung của tôi."
-      }
-    ];
+    const FALLBACK_CSV = `chu_de,han_tu,pinyin,nghia,vi_du_han,vi_du_pinyin,vi_du_nghia
+Giao tiếp,你好,nǐ hǎo,Xin chào,你好，我叫小明。,"Nǐ hǎo, wǒ jiào Xiǎomíng.","Xin chào, tôi tên là Tiểu Minh."
+Giao tiếp,谢谢,xièxie,Cảm ơn,谢谢你的帮助！,Xièxie nǐ de bāngzhù!,Cảm ơn sự giúp đỡ của bạn!
+Giao tiếp,对不起,duìbuqǐ,Xin lỗi,对不起，我来晚了。,"Duìbuqǐ, wǒ lái wǎn le.","Xin lỗi, tôi đến muộn rồi."
+Giao tiếp,再见,zàijiàn,Tạm biệt,明天见，再见！,"Míngtiān jiàn, zàijiàn!","Hẹn gặp ngày mai, tạm biệt!"
+Giao tiếp,不客气,bú kèqi,Không có gì,谢谢你！— 不客气。,Xièxie nǐ! — Bú kèqi.,Cảm ơn bạn! — Không có gì.
+Con người,人,rén,Người,我是越南人。,Wǒ shì Yuènán rén.,Tôi là người Việt Nam.
+Con người,朋友,péngyou,Bạn bè,他是我的好朋友。,Tā shì wǒ de hǎo péngyou.,Anh ấy là bạn tốt của tôi.
+Con người,老师,lǎoshī,Giáo viên,她是我的汉语老师。,Tā shì wǒ de Hànyǔ lǎoshī.,Cô ấy là giáo viên tiếng Trung của tôi.
+Con người,学生,xuésheng,"Học sinh, sinh viên",我是大学生。,Wǒ shì dàxuéshēng.,Tôi là sinh viên đại học.
+Con người,家,jiā,"Nhà, gia đình",我爱我的家。,Wǒ ài wǒ de jiā.,Tôi yêu gia đình của tôi.
+Đời sống,水,shuǐ,Nước,我想喝一杯水。,Wǒ xiǎng hē yì bēi shuǐ.,Tôi muốn uống một cốc nước.
+Đời sống,学习,xuéxí,Học tập,我每天学习汉语。,Wǒ měitiān xuéxí Hànyǔ.,Tôi học tiếng Trung mỗi ngày.
+Đời sống,喜欢,xǐhuan,Thích,我很喜欢喝茶。,Wǒ hěn xǐhuan hē chá.,Tôi rất thích uống trà.
+Đời sống,茶,chá,Trà,请喝一杯热茶。,Qǐng hē yì bēi rè chá.,Mời uống một tách trà nóng.
+Đời sống,吃,chī,Ăn,我喜欢吃苹果。,Wǒ xǐhuan chī píngguǒ.,Tôi thích ăn táo.`;
+
+    const ALL_TOPICS = "Tất cả";
 
     const state = {
-      cards: [...VOCABULARY],
+      allVocab: [],
+      cards: [],
+      topics: [],
+      activeTopic: ALL_TOPICS,
+      activeTab: "flashcard",
       flippedIds: new Set(),
       learnedIds: new Set(),
       slowMode: false,
@@ -1350,7 +1390,10 @@
     };
 
     const gridEl = document.getElementById("cards-grid");
+    const topicBarEl = document.getElementById("topic-bar");
+    const vocabTotalHeadingEl = document.getElementById("vocab-total-heading");
     const learnedCountEl = document.getElementById("learned-count");
+    const totalCountEl = document.getElementById("total-count");
     const progressFillEl = document.getElementById("progress-fill");
     const speedBtn = document.getElementById("speed-btn");
     const speedLabel = document.getElementById("speed-label");
@@ -1363,6 +1406,8 @@
     const panelFlashcard = document.getElementById("panel-flashcard");
     const panelQuiz = document.getElementById("panel-quiz");
     const quizCardEl = document.getElementById("quiz-card");
+    const csvBannerEl = document.getElementById("csv-banner");
+    const csvFileInput = document.getElementById("csv-file-input");
 
     const quizState = {
       initialized: false,
@@ -1373,6 +1418,210 @@
       selectedMeaning: null,
       history: []
     };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // RFC 4180 CSV parser (handles UTF-8 BOM, CRLF/LF, quoted commas & escaped quotes)
+    function parseCSV(csvText) {
+      const cleanText = csvText.replace(/^\uFEFF/, "");
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentField += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentField += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            currentRow.push(currentField.trim());
+            currentField = "";
+          } else if (ch === "\r" && next === "\n") {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+      }
+
+      const nonEmptyRows = rows.filter((row) => row.some((cell) => cell !== ""));
+      if (nonEmptyRows.length < 2) return [];
+
+      const headers = nonEmptyRows[0].map((h) => h.toLowerCase());
+      const getIndex = (name, fallbackIdx) => {
+        const idx = headers.indexOf(name);
+        return idx !== -1 ? idx : fallbackIdx;
+      };
+
+      const idxTopic = getIndex("chu_de", 0);
+      const idxHanzi = getIndex("han_tu", 1);
+      const idxPinyin = getIndex("pinyin", 2);
+      const idxMeaning = getIndex("nghia", 3);
+      const idxExZh = getIndex("vi_du_han", 4);
+      const idxExPinyin = getIndex("vi_du_pinyin", 5);
+      const idxExVi = getIndex("vi_du_nghia", 6);
+
+      return nonEmptyRows
+        .slice(1)
+        .map((cols, index) => ({
+          id: index + 1,
+          topic: cols[idxTopic] || "Chung",
+          hanzi: cols[idxHanzi] || "",
+          pinyin: cols[idxPinyin] || "",
+          meaning: cols[idxMeaning] || "",
+          exampleZh: cols[idxExZh] || "",
+          examplePinyin: cols[idxExPinyin] || "",
+          exampleVi: cols[idxExVi] || ""
+        }))
+        .filter((item) => item.hanzi && item.meaning);
+    }
+
+    function getFilteredCards() {
+      if (state.activeTopic === ALL_TOPICS) {
+        return state.cards;
+      }
+      return state.cards.filter((item) => item.topic === state.activeTopic);
+    }
+
+    function applyVocabulary(vocabList) {
+      state.allVocab = vocabList;
+      state.cards = [...vocabList];
+      state.topics = [...new Set(vocabList.map((item) => item.topic))];
+      state.activeTopic = ALL_TOPICS;
+      state.flippedIds.clear();
+      state.learnedIds.clear();
+      quizState.initialized = false;
+
+      vocabTotalHeadingEl.textContent = String(vocabList.length);
+      document.title = `HSK 1 Flashcards — ${vocabList.length} Từ Vựng Tiếng Trung Cơ Bản`;
+
+      renderTopicFilter();
+      renderCards();
+      updateProgress();
+      updateFlipAllButton();
+
+      if (state.activeTab === "quiz") {
+        startQuiz();
+      }
+    }
+
+    function renderTopicFilter() {
+      const counts = new Map();
+      state.allVocab.forEach((item) => {
+        counts.set(item.topic, (counts.get(item.topic) || 0) + 1);
+      });
+
+      const items = [
+        { name: ALL_TOPICS, count: state.allVocab.length },
+        ...state.topics.map((topic) => ({ name: topic, count: counts.get(topic) || 0 }))
+      ];
+
+      topicBarEl.innerHTML = items
+        .map((t) => {
+          const isActive = state.activeTopic === t.name;
+          return `
+            <button
+              type="button"
+              class="topic-chip${isActive ? " is-active" : ""}"
+              data-topic="${escapeHtml(t.name)}"
+              aria-pressed="${isActive}"
+            >
+              <span>${escapeHtml(t.name)}</span>
+              <span class="topic-count">${t.count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      topicBarEl.querySelectorAll(".topic-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selectedTopic = btn.dataset.topic;
+          if (selectedTopic === state.activeTopic) return;
+          state.activeTopic = selectedTopic;
+          renderTopicFilter();
+          renderCards();
+          updateProgress();
+          updateFlipAllButton();
+
+          if (state.activeTab === "quiz") {
+            startQuiz();
+          } else {
+            quizState.initialized = false;
+          }
+        });
+      });
+    }
+
+    async function loadVocabularyFromCSV() {
+      try {
+        const response = await fetch("./tuvung.csv", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const csvText = await response.text();
+        const parsed = parseCSV(csvText);
+        if (!parsed.length) {
+          throw new Error("CSV trống hoặc sai định dạng");
+        }
+        csvBannerEl.classList.remove("show");
+        applyVocabulary(parsed);
+      } catch (err) {
+        const fallbackParsed = parseCSV(FALLBACK_CSV);
+        applyVocabulary(fallbackParsed);
+        csvBannerEl.classList.add("show");
+      }
+    }
+
+    csvFileInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const parsed = parseCSV(String(e.target?.result || ""));
+        if (!parsed.length) {
+          showToast("Không đọc được từ vựng từ file CSV này.");
+          return;
+        }
+        csvBannerEl.classList.remove("show");
+        applyVocabulary(parsed);
+        showToast(`Đã nạp ${parsed.length} từ vựng từ ${file.name}!`);
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    });
 
     let toastTimer = null;
 
@@ -1468,20 +1717,31 @@
     `;
 
     function updateProgress() {
-      const count = state.learnedIds.size;
-      learnedCountEl.textContent = count;
-      progressFillEl.style.width = `${(count / VOCABULARY.length) * 100}%`;
+      const visibleCards = getFilteredCards();
+      const total = visibleCards.length;
+      const learnedInVisible = visibleCards.filter((item) => state.learnedIds.has(item.id)).length;
+      learnedCountEl.textContent = learnedInVisible;
+      totalCountEl.textContent = total;
+      progressFillEl.style.width = total > 0 ? `${(learnedInVisible / total) * 100}%` : "0%";
     }
 
     function updateFlipAllButton() {
-      state.allFlipped = state.flippedIds.size === VOCABULARY.length;
+      const visibleCards = getFilteredCards();
+      state.allFlipped =
+        visibleCards.length > 0 && visibleCards.every((item) => state.flippedIds.has(item.id));
       flipAllLabel.textContent = state.allFlipped ? "Úp tất cả" : "Lật tất cả";
     }
 
     function renderCards() {
       gridEl.innerHTML = "";
+      const visibleCards = getFilteredCards();
 
-      state.cards.forEach((item, index) => {
+      if (!visibleCards.length) {
+        gridEl.innerHTML = `<div class="empty-state">Không có từ vựng nào trong chủ đề này.</div>`;
+        return;
+      }
+
+      visibleCards.forEach((item, index) => {
         const isFlipped = state.flippedIds.has(item.id);
         const isLearned = state.learnedIds.has(item.id);
         const orderText = String(index + 1).padStart(2, "0");
@@ -1500,23 +1760,23 @@
               <div class="card-top">
                 <div class="card-meta">
                   <span class="card-number">#${orderText}</span>
-                  <span class="card-tag">${item.tag}</span>
+                  <span class="card-tag">${escapeHtml(item.topic)}</span>
                   <span class="learned-pill">✓ Đã thuộc</span>
                 </div>
                 <button
                   type="button"
                   class="speak-btn"
                   data-action="speak-word"
-                  title="Nghe phát âm ${item.hanzi}"
-                  aria-label="Đọc phát âm từ ${item.hanzi}"
+                  title="Nghe phát âm ${escapeHtml(item.hanzi)}"
+                  aria-label="Đọc phát âm từ ${escapeHtml(item.hanzi)}"
                 >
                   ${SPEAKER_SVG}
                 </button>
               </div>
 
               <div class="front-center">
-                <div class="hanzi${item.hanzi.length >= 3 ? " long-word" : ""}">${item.hanzi}</div>
-                <div class="pinyin">${item.pinyin}</div>
+                <div class="hanzi${item.hanzi.length >= 3 ? " long-word" : ""}">${escapeHtml(item.hanzi)}</div>
+                <div class="pinyin">${escapeHtml(item.pinyin)}</div>
               </div>
 
               <div class="card-footer">
@@ -1529,15 +1789,15 @@
             <div class="card-face card-back">
               <div class="card-top">
                 <div class="back-word-mini">
-                  <span class="back-hanzi">${item.hanzi}</span>
-                  <span class="back-pinyin">${item.pinyin}</span>
+                  <span class="back-hanzi">${escapeHtml(item.hanzi)}</span>
+                  <span class="back-pinyin">${escapeHtml(item.pinyin)}</span>
                 </div>
                 <button
                   type="button"
                   class="speak-btn"
                   data-action="speak-word"
-                  title="Nghe phát âm ${item.hanzi}"
-                  aria-label="Đọc phát âm từ ${item.hanzi}"
+                  title="Nghe phát âm ${escapeHtml(item.hanzi)}"
+                  aria-label="Đọc phát âm từ ${escapeHtml(item.hanzi)}"
                 >
                   ${SPEAKER_SVG}
                 </button>
@@ -1545,14 +1805,14 @@
 
               <div class="meaning-block">
                 <div class="meaning-label">Nghĩa tiếng Việt</div>
-                <div class="meaning-text">${item.meaning}</div>
+                <div class="meaning-text">${escapeHtml(item.meaning)}</div>
               </div>
 
               <div class="example-box">
                 <div class="example-content">
-                  <div class="example-zh">${item.exampleZh}</div>
-                  <div class="example-pinyin">${item.examplePinyin}</div>
-                  <div class="example-vi">${item.exampleVi}</div>
+                  <div class="example-zh">${escapeHtml(item.exampleZh)}</div>
+                  <div class="example-pinyin">${escapeHtml(item.examplePinyin)}</div>
+                  <div class="example-vi">${escapeHtml(item.exampleVi)}</div>
                 </div>
                 <button
                   type="button"
@@ -1648,10 +1908,11 @@
     });
 
     flipAllBtn.addEventListener("click", () => {
+      const visibleCards = getFilteredCards();
       if (state.allFlipped) {
-        state.flippedIds.clear();
+        visibleCards.forEach((c) => state.flippedIds.delete(c.id));
       } else {
-        state.cards.forEach((c) => state.flippedIds.add(c.id));
+        visibleCards.forEach((c) => state.flippedIds.add(c.id));
       }
       updateFlipAllButton();
       renderCards();
@@ -1663,13 +1924,8 @@
         [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
       }
       renderCards();
-      showToast("Đã xáo trộn thứ tự 10 thẻ từ vựng!");
+      showToast(`Đã xáo trộn thứ tự ${getFilteredCards().length} thẻ từ vựng!`);
     });
-
-    // Initial render
-    renderCards();
-    updateProgress();
-    updateFlipAllButton();
 
     // --- Tab Switching & Quiz Mode ---
     function shuffleArray(list) {
@@ -1682,13 +1938,17 @@
     }
 
     function buildQuizQuestions() {
-      const shuffledVocab = shuffleArray(VOCABULARY);
+      const pool = getFilteredCards();
+      const shuffledVocab = shuffleArray(pool);
+
       return shuffledVocab.map((item) => {
-        const distractors = shuffleArray(
-          VOCABULARY.filter((v) => v.id !== item.id)
-        )
-          .slice(0, 3)
-          .map((v) => v.meaning);
+        const otherInPool = pool.filter((v) => v.id !== item.id && v.meaning !== item.meaning);
+        const otherInAll = state.allVocab.filter(
+          (v) => v.id !== item.id && v.meaning !== item.meaning
+        );
+        const source = otherInPool.length >= 3 ? otherInPool : otherInAll;
+        const uniqueDistractors = [...new Set(source.map((v) => v.meaning))];
+        const distractors = shuffleArray(uniqueDistractors).slice(0, 3);
 
         return {
           item,
@@ -1715,6 +1975,11 @@
     function renderQuiz() {
       const total = quizState.questions.length;
 
+      if (total === 0) {
+        quizCardEl.innerHTML = `<div class="empty-state">Chưa có từ vựng để tạo bài trắc nghiệm.</div>`;
+        return;
+      }
+
       if (quizState.currentIndex >= total) {
         renderQuizResult();
         return;
@@ -1737,7 +2002,7 @@
 
         <div class="quiz-prompt">
           <div class="quiz-prompt-label">Chọn nghĩa tiếng Việt đúng cho từ sau</div>
-          <div class="quiz-hanzi">${item.hanzi}</div>
+          <div class="quiz-hanzi">${escapeHtml(item.hanzi)}</div>
           <button
             type="button"
             class="quiz-speak-btn"
@@ -1769,11 +2034,11 @@
                 <button
                   type="button"
                   class="${cls}"
-                  data-meaning="${meaning.replace(/"/g, "&quot;")}"
+                  data-meaning="${escapeHtml(meaning)}"
                   ${quizState.answered ? "disabled" : ""}
                 >
                   <span class="option-letter">${letters[idx]}</span>
-                  <span class="option-text">${meaning}</span>
+                  <span class="option-text">${escapeHtml(meaning)}</span>
                   <span class="option-status" aria-hidden="true">${status}</span>
                 </button>
               `;
@@ -1792,8 +2057,8 @@
             ${
               quizState.answered
                 ? quizState.selectedMeaning === item.meaning
-                  ? `Chính xác! <strong>${item.hanzi}</strong> (${item.pinyin}) có nghĩa là <strong>"${item.meaning}"</strong>.`
-                  : `Chưa chính xác! Đáp án đúng là <strong>"${item.meaning}"</strong> — ${item.hanzi} (${item.pinyin}).`
+                  ? `Chính xác! <strong>${escapeHtml(item.hanzi)}</strong> (${escapeHtml(item.pinyin)}) có nghĩa là <strong>"${escapeHtml(item.meaning)}"</strong>.`
+                  : `Chưa chính xác! Đáp án đúng là <strong>"${escapeHtml(item.meaning)}"</strong> — ${escapeHtml(item.hanzi)} (${escapeHtml(item.pinyin)}).`
                 : ""
             }
           </div>
@@ -1854,17 +2119,18 @@
     function renderQuizResult() {
       const total = quizState.questions.length;
       const score = quizState.score;
-      const isHigh = score >= 8;
+      const ratio = total > 0 ? score / total : 0;
+      const isHigh = ratio >= 0.8;
 
       let title = "Cố gắng thêm chút nữa nhé!";
       let subtitle = "Bạn có thể quay lại Flashcard để ôn kỹ hơn rồi thử lại.";
       if (score === total) {
         title = "Xuất sắc! Hoàn hảo tuyệt đối!";
-        subtitle = "Bạn đã thuộc nằm lòng cả 10 từ vựng HSK 1 cơ bản.";
-      } else if (score >= 8) {
+        subtitle = `Bạn đã thuộc nằm lòng cả ${total} từ vựng${state.activeTopic === ALL_TOPICS ? " HSK 1" : ` chủ đề "${state.activeTopic}"`}.`;
+      } else if (ratio >= 0.8) {
         title = "Rất tốt! Bạn nhớ bài rất chắc!";
         subtitle = "Chỉ còn một vài từ nhỏ nữa là đạt điểm tuyệt đối.";
-      } else if (score >= 5) {
+      } else if (ratio >= 0.5) {
         title = "Khá tốt! Đang tiến bộ rồi đấy!";
         subtitle = "Hãy xem lại các câu sai bên dưới và làm thêm một lượt nữa nhé.";
       }
@@ -1883,8 +2149,8 @@
           </div>
 
           <div class="result-score">${score}/${total}</div>
-          <div class="result-title">${title}</div>
-          <p class="result-subtitle">${subtitle}</p>
+          <div class="result-title">${escapeHtml(title)}</div>
+          <p class="result-subtitle">${escapeHtml(subtitle)}</p>
 
           <div class="result-review">
             <div class="result-review-title">Chi tiết kết quả (${score} đúng / ${total - score} sai)</div>
@@ -1894,14 +2160,14 @@
                   (entry) => `
                   <li class="review-item ${entry.isCorrect ? "ok" : "fail"}">
                     <div class="review-word">
-                      <span class="review-hanzi">${entry.item.hanzi}</span>
-                      <span class="review-pinyin">${entry.item.pinyin}</span>
+                      <span class="review-hanzi">${escapeHtml(entry.item.hanzi)}</span>
+                      <span class="review-pinyin">${escapeHtml(entry.item.pinyin)}</span>
                     </div>
                     <div class="review-answer">
                       ${
                         entry.isCorrect
-                          ? `✓ ${entry.item.meaning}`
-                          : `✕ ${entry.chosen} → ${entry.item.meaning}`
+                          ? `✓ ${escapeHtml(entry.item.meaning)}`
+                          : `✕ ${escapeHtml(entry.chosen)} → ${escapeHtml(entry.item.meaning)}`
                       }
                     </div>
                   </li>
@@ -1936,6 +2202,7 @@
         clearSpeakingState();
       }
 
+      state.activeTab = mode;
       const isQuiz = mode === "quiz";
       tabFlashcardBtn.classList.toggle("is-active", !isQuiz);
       tabFlashcardBtn.setAttribute("aria-selected", String(!isQuiz));
@@ -1952,6 +2219,9 @@
 
     tabFlashcardBtn.addEventListener("click", () => switchTab("flashcard"));
     tabQuizBtn.addEventListener("click", () => switchTab("quiz"));
+
+    // Load vocabulary dynamically from tuvung.csv on startup
+    loadVocabularyFromCSV();
   </script>
 </body>
 </html>
